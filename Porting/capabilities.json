@@ -14,6 +14,7 @@
       "image",
       "transcription",
       "speech",
+      "speechTranslation",
       "evaluation",
       "decision",
       "extraction"
@@ -30,6 +31,6 @@
         "description": "Optional base URL override. Defaults to https://api.openai.com/v1."
       }
     ],
-    "notes": "OpenAI Responses and Chat Completions language models with hosted tools, plus embeddings, images, speech, transcription, Decisions, extraction, files, skills, batch and Live realtime sessions. languageModel uses the Responses API; use chatModel for Chat Completions."
+    "notes": "OpenAI Responses and Chat Completions, embeddings, images, speech and transcription, realtime speech translation, Decisions, extraction, files, skills and batch."
   }
 ]

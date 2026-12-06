@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-openai",
-  "version": "1.6.0",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.7.0",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.8.0"
+      "from": "1.9.0"
     },
     {
       "package": "swift-ai-openai-compatible",
@@ -21,22 +21,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Adds outputFileExpiresAfter for batch output and error files and preserves file IDs on status and list results. OpenAI Responses accepts completion SSE events up to 512 MiB. Realtime transcription adds Whisper and both non-diarized GPT-4o transcription models. The model-specific effort catalog aligns reasoning, sampling and service tier policy with this upstream release. Reviewed npm @ai-sdk/openai 4.0.122 to 4.0.125. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "Existing selectors remain available. Chat Completions rejects function tools for models that require disabling reasoning and have no none effort. Use Responses for these combinations. Output retention is optional. The new SSE overload requires the Core release for this pass. The Swift capability value adds Sendable conformance."
+      "id": "weekly-upstream-20261206",
+      "notes": "Add PCM streaming speech translation through the Realtime translations endpoint and expose model endpoint descriptions. Upstream evidence reviewed against @ai-sdk/openai 4.0.130.",
+      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.8.0 to 1.9.0."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-openai",
   "upstream": [
     {
       "name": "@ai-sdk/openai",
-      "reviewedVersion": "4.0.125",
+      "reviewedVersion": "4.0.130",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAI`, `OpenAICompatible*Model`, `OpenAITools`, `OpenAI*Tests.swift`, `FileAndSkillClientTests.swift`, `CoreOpenAIUpstream202609Tests.swift`, `OpenAIResponsesBatchV4UpstreamTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.openAI`, `OpenAICompatible*Model`, `OpenAITools`, `OpenAI*Tests.swift`, `FileAndSkillClientTests.swift`, `CoreOpenAIUpstream202609Tests.swift`, `OpenAIResponsesBatchV4UpstreamTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-YKYn8DVW8YbosdshXfPbcX9J1EORv72TMnw7eLn8i3uX7lHtW+/on5V8cfeGJYci0boDvxv7yD8J7vUovIwaOQ==",
-      "sourceRef": "npm:@ai-sdk/openai@4.0.125",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-F4eB6wRZ0df4lJhlvZGXZRWeSRI/2bSyQj7KiklBEzeXD4uYz7Q+HbveYf2nWuwhlmxX8eX5rXfCldvBqNMH9w==",
+      "sourceRef": "npm:@ai-sdk/openai@4.0.130",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -50,7 +50,7 @@
         "SpeechTranslationModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -73,7 +73,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Porting/map.json",
-      "sha256": "097357dbe3b62977070d157598edc360ea8ca6dd2a117a63557aa0bd78578aae"
+      "sha256": "a4a56abc721d83518afee22069ef4c2718cb96cf1620fffd79b480c0fe492d82"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/README.md",
@@ -117,7 +117,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIProvider.swift",
-      "sha256": "154b0096a8fd0af22b84789b955e71cac3fdb9d19e9badefcbce2e3cc8acfe18"
+      "sha256": "50c94b8df3ea4320bdb0fc24002d5cee4f0a7aad4013c46b9c654b0b3f0090a2"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesAdditionalTools.swift",
@@ -164,6 +164,10 @@
       "sha256": "e8a81a0932c55ffd80a358d5ca7ef5e72516fbb517ae272c090897ae554931cd"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAISpeechTranslationModel.swift",
+      "sha256": "a6e26a46e017e7748ff5d40e338233f85f283f03885ec26f2c7796c4f7cf2d64"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIStreamErrors.swift",
       "sha256": "86226dd154afc5644a4c860c7f78dd2a913c997316d5bd90779242a534fbfcda"
     },
@@ -178,6 +182,10 @@
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAITools.swift",
       "sha256": "ddf3320f6367f48577716a9ac4a2210b58d49d94a01f2c0d4e7363e52e453b96"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift",
+      "sha256": "f4fb27d726d46492eef8c782b8d828be22208ff8560d1ef64314aedcf88bace2"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/FixtureDownloadTransport.swift",
@@ -288,6 +296,10 @@
       "sha256": "69b8900d858989347bc26844e79b476ceea46b8ba00fb4175a8991087d438a18"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/openai-realtime-speech-translation.chunks.txt",
+      "sha256": "4b4d2a89b9a5b4273eed063db0d6c85be638a8f6c8e0815d199796f7a9e9a3c4"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/IncrementalLanguageStreamingTests.swift",
       "sha256": "38b799c26373a9444beb30a3b786b7cfd9c127e9dacb4eb40036f70ce21456a1"
     },
@@ -301,7 +313,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIMediaTests.swift",
-      "sha256": "a93c87ff9d684973a418967f59f03df6c5d798fea612bbdb40ebd7fb67f5216f"
+      "sha256": "74716ba66b1e3f74b8ec55e5fdcc926761938fdd1b096c89f35107636abc3ce2"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIProgrammaticAndForwardCompatibilityTests.swift",
@@ -373,7 +385,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMessageConversionTests.swift",
-      "sha256": "3f1e25afc213544a45379d3e8613a30276615eba73dca951ece37e7cf44695fa"
+      "sha256": "6cb9405a0740b5efb7c0d30a09394c94ad6404eeca1c24e8a1e122e1b07ffce1"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesParallelToolCallTests.swift",
@@ -385,7 +397,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesProviderIdentityTests.swift",
-      "sha256": "33ba3805c9cb4a9bfbcfecd7fd28946675d385ee676877286b06e5de1c5042dd"
+      "sha256": "6070f9c86a040300f647b6b6437ee50a54e0a1a7082c420493d2422ae7834e38"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesRequestOptionsAndReasoningTests.swift",
@@ -450,6 +462,10 @@
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesToolSearchConversionTests.swift",
       "sha256": "a3cad0c37c1d1ba994369901d5592886b9fa981b7212967d0190151f0fabf7b4"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAISpeechTranslationUpstreamTests.swift",
+      "sha256": "3bede25257cd9443132e55be3004e03573b142da864e1f4b8aa521ab6dc6d66c"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift",

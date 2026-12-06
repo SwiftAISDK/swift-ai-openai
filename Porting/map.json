@@ -84,10 +84,12 @@
       "Sources/SwiftAIOpenAI/OpenAIResponsesTextFormat.swift",
       "Sources/SwiftAIOpenAI/OpenAIResponsesTools.swift",
       "Sources/SwiftAIOpenAI/OpenAISkills.swift",
+      "Sources/SwiftAIOpenAI/OpenAISpeechTranslationModel.swift",
       "Sources/SwiftAIOpenAI/OpenAIStreamErrors.swift",
       "Sources/SwiftAIOpenAI/OpenAIStreamingTranscription.swift",
       "Sources/SwiftAIOpenAI/OpenAITelemetryRedaction.swift",
-      "Sources/SwiftAIOpenAI/OpenAITools.swift"
+      "Sources/SwiftAIOpenAI/OpenAITools.swift",
+      "Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift"
     ],
     "tests": [
       "Tests/SwiftAIOpenAITests/FixtureDownloadTransport.swift",
@@ -132,6 +134,7 @@
       "Tests/SwiftAIOpenAITests/OpenAIResponsesToolPreparationTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIResponsesToolResultContentConversionTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIResponsesToolSearchConversionTests.swift",
+      "Tests/SwiftAIOpenAITests/OpenAISpeechTranslationUpstreamTests.swift",
       "Tests/SwiftAIOpenAITests/ParityOpenAIChatTests.swift",
       "Tests/SwiftAIOpenAITests/ParityOpenAIResponsesTests.swift",
       "Tests/SwiftAIOpenAITests/ProviderStreamingRetryTests.swift",
@@ -173,7 +176,8 @@
       "Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-shell-skills.1.chunks.txt",
       "Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-shell-tool.1.chunks.txt",
       "Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-tool-search.1.chunks.txt",
-      "Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-web-search-tool.1.chunks.txt"
+      "Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-web-search-tool.1.chunks.txt",
+      "Tests/SwiftAIOpenAITests/Fixtures/openai-realtime-speech-translation.chunks.txt"
     ]
   },
   "differences": [
