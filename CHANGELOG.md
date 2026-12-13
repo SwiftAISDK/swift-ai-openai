@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0
+## 1.8.0
 
-- Add PCM streaming speech translation through the Realtime translations endpoint and expose model endpoint descriptions. Upstream evidence reviewed against @ai-sdk/openai 4.0.130.
-  Compatibility: Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.8.0 to 1.9.0.
+- Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Classify overload and quota errors that follow Responses stream acceptance.
+  Compatibility: Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId.

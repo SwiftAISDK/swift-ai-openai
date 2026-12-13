@@ -31,6 +31,6 @@
         "description": "Optional base URL override. Defaults to https://api.openai.com/v1."
       }
     ],
-    "notes": "OpenAI Responses and Chat Completions, embeddings, images, speech and transcription, realtime speech translation, Decisions, extraction, files, skills and batch."
+    "notes": "Responses with GPT-6.3 Astra audio and hosted or client video input, Chat Completions, embeddings, images, speech, transcription, realtime speech translation, Decisions, extraction, files, skills and batch."
   }
 ]

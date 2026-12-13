@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-openai",
-  "version": "1.7.0",
-  "releaseID": "weekly-upstream-20261206",
+  "version": "1.8.0",
+  "releaseID": "weekly-upstream-20261213",
   "source": {
-    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
-    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
     "workingTree": false,
-    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
+    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
   },
   "dependencies": [
     {
@@ -21,22 +21,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261206",
-      "notes": "Add PCM streaming speech translation through the Realtime translations endpoint and expose model endpoint descriptions. Upstream evidence reviewed against @ai-sdk/openai 4.0.130.",
-      "compatibility": "Additive Swift interfaces and model capabilities with a compatible dependency range. Minimums increase for swift-ai-core 1.8.0 to 1.9.0."
+      "id": "weekly-upstream-20261213",
+      "notes": "Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Classify overload and quota errors that follow Responses stream acceptance.",
+      "compatibility": "Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-openai",
   "upstream": [
     {
       "name": "@ai-sdk/openai",
-      "reviewedVersion": "4.0.130",
+      "reviewedVersion": "4.0.134",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAI`, `OpenAICompatible*Model`, `OpenAITools`, `OpenAI*Tests.swift`, `FileAndSkillClientTests.swift`, `CoreOpenAIUpstream202609Tests.swift`, `OpenAIResponsesBatchV4UpstreamTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "Packages/swift-ai-openai/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-F4eB6wRZ0df4lJhlvZGXZRWeSRI/2bSyQj7KiklBEzeXD4uYz7Q+HbveYf2nWuwhlmxX8eX5rXfCldvBqNMH9w==",
-      "sourceRef": "npm:@ai-sdk/openai@4.0.130",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-KCkHSc22EoqCXaxfI6mgYAZz/eng2sP5uO6zsu5Nu+HHZeEADJeRaQFhoxGWcNlR4vUUTASAOU4m3qRV1dm1oA==",
+      "sourceRef": "npm:@ai-sdk/openai@4.0.134",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -50,7 +50,7 @@
         "SpeechTranslationModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -68,12 +68,16 @@
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/NOTICE",
+      "sha256": "e4201d9e4b0466a6682af185df877be87ef2e5c673b1bf13293b3a2f8e31f567"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Package.swift",
       "sha256": "0c1218ae5a1c27615122af6d088eccf34e63482dfa2b9463ab9a92ae4416b3e5"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Porting/map.json",
-      "sha256": "a4a56abc721d83518afee22069ef4c2718cb96cf1620fffd79b480c0fe492d82"
+      "sha256": "422d7c983fc9406b01ff01fcfb6de06e60544075fa8e1ac5b3703db4f3bf5857"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/README.md",
@@ -89,7 +93,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIConfiguration.swift",
-      "sha256": "c1cd0a2fb531942573b2edabd0e6473de5c29e1a17b3a59343924650588c236e"
+      "sha256": "7df08171df13a28cb6649098fe1e4d8ab5a8ac8f97bda5540cc4409c87c6d3ed"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIDecisionModel.swift",
@@ -109,7 +113,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIModelCapabilities.swift",
-      "sha256": "e3e161a290172545560245c92bf45bd415791a5a2c93fb1ee9463713e8246c91"
+      "sha256": "30ebf5728aa27f48b801d4efcb7666d8bc6cc409048aace85db14918cf94ed87"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIOptions.swift",
@@ -117,7 +121,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIProvider.swift",
-      "sha256": "50c94b8df3ea4320bdb0fc24002d5cee4f0a7aad4013c46b9c654b0b3f0090a2"
+      "sha256": "47c087948b0fa83bad602ee6434881b34fd569e6856d0f249aeea9ee4434f08c"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesAdditionalTools.swift",
@@ -132,12 +136,16 @@
       "sha256": "58b662b69e8951fc7945ddbf139d64446189f160425c5306530346d5ceb3cf58"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesMedia.swift",
+      "sha256": "394c92f7c6f8f422d836192989a34545a8e472a8f04801d22232d29af8af4a59"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesModel.swift",
-      "sha256": "e7148e227a05ece6c8a6ca62ce7739d82ceaa619cc5c946d00d56c282249544a"
+      "sha256": "6e201008dbdb7dfa48035a7aa1312ca453be648a8c2929f4977e7f5e7f4e3f33"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesOptions.swift",
-      "sha256": "eb445731f07cc7fd8f5d63f919464339561b0ae4b20061081be077d11ebb8dcd"
+      "sha256": "487a9756af23d07d1f8d10b53cd375731b988fcb81fed93c0e9b7487d058cfa0"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesParallelToolCalls.swift",
@@ -145,11 +153,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesParsing.swift",
-      "sha256": "d3dc6a896284ba2d8d84df49502f8a682c34301c7b6dd5f481315fb18d67cdb8"
+      "sha256": "4fbf94f02418ed97459aa95e4426a7abd6ed950c8e788c078e03c73f350bd918"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesStreaming.swift",
-      "sha256": "a158ea50bd108ad9feb57c77366d266b58899c94cc2d42e2d7a6e810b0c6e38f"
+      "sha256": "3824add2af92374b46ae190c1b7da09b27cc8ad401b71eff0de8c227501b3860"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesTextFormat.swift",
@@ -157,7 +165,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesTools.swift",
-      "sha256": "a008c2a14b20cc7e6f9cde5731b125481df522f5911e32f05e5b6f69600afb02"
+      "sha256": "8055c26748547884b33c7c6468489403462c246cdda81254ebcce16548cd6b5c"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAIResponsesVideo.swift",
+      "sha256": "1c7b545c778b75e2b373b4b38c5ee0c2688759621cb54b70b572f8cb76f27d30"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/OpenAISkills.swift",
@@ -185,7 +197,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift",
-      "sha256": "f4fb27d726d46492eef8c782b8d828be22208ff8560d1ef64314aedcf88bace2"
+      "sha256": "324e0a44b829424dcdfdc0a8ec6fc3bc70f627bd0f4ab7862adb2e64966a8f76"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/FixtureDownloadTransport.swift",
@@ -268,6 +280,14 @@
       "sha256": "a1e8b0e752046299cafe44af4c5fcdcda5ceb9a9ee5c117304b39ef527a58edc"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-responses-audio.json",
+      "sha256": "6205113e0dcfcf6ad9eae01d045e179e7d9b462f4bbc789e02debaf42e9e56ce"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-responses-video.json",
+      "sha256": "3043f972f74305630114345daa3e9ad4db880ff9cf30881ce3f5a788d7e0b0c7"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/Fixtures/OpenAIResponses/openai-shell-container-multiturn.1.chunks.txt",
       "sha256": "eda9b15fc6e8bc7867a78ce7640cf0f8f79606b9b5b3e5108b79a53b5dfc3987"
     },
@@ -313,7 +333,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIMediaTests.swift",
-      "sha256": "74716ba66b1e3f74b8ec55e5fdcc926761938fdd1b096c89f35107636abc3ce2"
+      "sha256": "d1f86ed801f3c2f7936612400fc30fef3515e4b40997cfb8b4e9b23c65450094"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIProgrammaticAndForwardCompatibilityTests.swift",
@@ -384,8 +404,12 @@
       "sha256": "58d93b1321cd490dc87bfc95a3b479f036cfcf0d4acecd47fbda4c820d25ac8a"
     },
     {
+      "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMediaTests.swift",
+      "sha256": "fa73fffc524e58f88be2570e9a0f3b805e223445c22ca2045cf03f012f21be17"
+    },
+    {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesMessageConversionTests.swift",
-      "sha256": "6cb9405a0740b5efb7c0d30a09394c94ad6404eeca1c24e8a1e122e1b07ffce1"
+      "sha256": "d3b9fef45cfffa7d47ba2d361f14d0fe005175893649155609a740a8f606495a"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesParallelToolCallTests.swift",
@@ -397,7 +421,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesProviderIdentityTests.swift",
-      "sha256": "6070f9c86a040300f647b6b6437ee50a54e0a1a7082c420493d2422ae7834e38"
+      "sha256": "296291500125b3ae9b404caa90cf67bc73675609ae36743ab724bbab59e44cad"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai/Tests/SwiftAIOpenAITests/OpenAIResponsesRequestOptionsAndReasoningTests.swift",
