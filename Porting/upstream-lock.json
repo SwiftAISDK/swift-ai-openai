@@ -3,13 +3,13 @@
   "packages": [
     {
       "name": "@ai-sdk/openai",
-      "reviewedVersion": "4.0.134",
+      "reviewedVersion": "4.0.144",
       "ledgerKind": "provider",
-      "evidence": "Packages/swift-ai-openai/Porting/upstream-tests.json and Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-openai/Porting/map.json and the package test suite. Matching-release comparison for 4.0.134 to 4.0.144.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-KCkHSc22EoqCXaxfI6mgYAZz/eng2sP5uO6zsu5Nu+HHZeEADJeRaQFhoxGWcNlR4vUUTASAOU4m3qRV1dm1oA==",
-      "sourceRef": "npm:@ai-sdk/openai@4.0.134",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-h7jr9xOYoj9Q1BfWyby3m7cxq9Ir/NpwI0fcfIqiGvMhdGXlxvj0e1MqEmX94rSQDYGg7QFuONfUAHMiJW7Sfg==",
+      "sourceRef": "npm:@ai-sdk/openai@4.0.144",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "DecisionModelV4",
@@ -23,7 +23,7 @@
         "SpeechTranslationModelV4",
         "TranscriptionModelV4"
       ],
-      "contractReview": "Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId."
+      "contractReview": "Server realtime connections, isolated event mapping, GPT Live 1.2, image search, cache breakpoints with provider prefixes and Responses replay."
     }
   ]
 }

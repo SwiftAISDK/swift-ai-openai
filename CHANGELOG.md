@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.8.0
+## 1.9.0
 
-- Add Responses audio and hosted or client video understanding on gpt-6.3-astra. Support a custom Responses provider option key and control automatic encrypted reasoning with previousResponseId. Classify overload and quota errors that follow Responses stream acceptance.
-  Compatibility: Chat and dated snapshots do not acquire media support. Clients fulfill video metadata and read calls. Client execution defaults to stateless requests without a conversation and rejects previousResponseId.
+- Add SVG image settings and usage, respect model-specific cache breakpoints and route GPT Live 1.1 and 1.2 with speech eagerness. Add server realtime connections and provider-prefixed cache support.
+  Compatibility: Requires SwiftAI core 2.0.0 and SwiftAIOpenAICompatible 1.5.0.

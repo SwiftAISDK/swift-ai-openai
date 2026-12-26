@@ -39,6 +39,7 @@
         "packages/openai/src/realtime/openai-realtime-model.test.ts",
         "packages/openai/src/realtime/realtime-model-v4.test-d.ts",
         "packages/openai/src/responses/convert-to-openai-responses-input-tool-search.test.ts",
+        "packages/openai/src/remove-unsupported-prompt-cache-breakpoints.test.ts",
         "packages/openai/src/responses/convert-to-openai-responses-input.test.ts",
         "packages/openai/src/responses/expand-parallel-tool-call.test.ts",
         "packages/openai/src/responses/openai-responses-api.test.ts",
@@ -75,6 +76,7 @@
       "Sources/SwiftAIOpenAI/OpenAIModelCapabilities.swift",
       "Sources/SwiftAIOpenAI/OpenAIOptions.swift",
       "Sources/SwiftAIOpenAI/OpenAIProvider.swift",
+      "Sources/SwiftAIOpenAI/OpenAIRealtimeModel.swift",
       "Sources/SwiftAIOpenAI/OpenAIResponsesAdditionalTools.swift",
       "Sources/SwiftAIOpenAI/OpenAIResponsesBatchLanguageModel.swift",
       "Sources/SwiftAIOpenAI/OpenAIResponsesInput.swift",
@@ -93,7 +95,8 @@
       "Sources/SwiftAIOpenAI/OpenAIStreamingTranscription.swift",
       "Sources/SwiftAIOpenAI/OpenAITelemetryRedaction.swift",
       "Sources/SwiftAIOpenAI/OpenAITools.swift",
-      "Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift"
+      "Sources/SwiftAIOpenAI/PublishedModelCapabilities.swift",
+      "Sources/SwiftAIOpenAI/OpenResponsesExtensions.swift"
     ],
     "tests": [
       "Tests/SwiftAIOpenAITests/FixtureDownloadTransport.swift",
@@ -102,6 +105,7 @@
       "Tests/SwiftAIOpenAITests/OpenAILiveModelTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIMediaTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIProgrammaticAndForwardCompatibilityTests.swift",
+      "Tests/SwiftAIOpenAITests/OpenAIRealtimeModelTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIReleasedBatchRetentionTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIReleasedModelCapabilitiesTests.swift",
       "Tests/SwiftAIOpenAITests/OpenAIReleasedStreamingTests.swift",
